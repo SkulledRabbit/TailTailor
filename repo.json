@@ -1,0 +1,26 @@
+[
+  {
+    "Author": "SkulledRabbit",
+    "Name": "Tail Tailor",
+    "InternalName": "TailTailor",
+    "AssemblyVersion": "1.4.4.0",
+    "Punchline": "Cuts a neat hole for your tail into whatever you wear.",
+    "Description": "Makes a hole for your tail in tops and bottoms when you change gear, with a hem, piping, metal ring, stitches, studs or a ribbon bow around it. Fits itself to your tail, and size, position, shape and border can all be changed, also for single pieces. Needs Penumbra. Works together with Clothing Damage. Players paired with you in Lightless Sync or Sundouleia can see it too.",
+    "ApplicableVersion": "any",
+    "DalamudApiLevel": 15,
+    "Tags": [
+      "appearance",
+      "gear",
+      "tail",
+      "penumbra"
+    ],
+    "RepoUrl": "https://github.com/SkulledRabbit/TailTailor",
+    "Changelog": "- Fixed: with a tail mod that has ears or other things in the same file, the base of the tail was guessed wrong, and the bow ended up too low or off to the side.\n- Fixed: borders and bows could disappear from further away on some clothes.",
+    "IsHide": false,
+    "IsTestingExclusive": false,
+    "LastUpdate": 1798584896,
+    "DownloadLinkInstall": "https://github.com/SkulledRabbit/TailTailor/releases/download/v1.4.4.0/TailTailor.zip",
+    "DownloadLinkUpdate": "https://github.com/SkulledRabbit/TailTailor/releases/download/v1.4.4.0/TailTailor.zip",
+    "DownloadLinkTesting": "https://github.com/SkulledRabbit/TailTailor/releases/download/v1.4.4.0/TailTailor.zip"
+  }
+]

@@ -1,0 +1,65 @@
+# Publishes a release whenever the version in TailTailor.csproj is one that hasn't been released yet.
+name: Release
+
+on:
+  push:
+    branches: [main, master]
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency: release
+
+jobs:
+  release:
+    runs-on: ubuntu-latest
+    env:
+      GH_TOKEN: ${{ github.token }}
+      # Shown as the author in the plugin list. Leave empty to use the name of the GitHub account.
+      AUTHOR: ""
+    steps:
+      - uses: actions/checkout@v6
+
+      - uses: actions/setup-dotnet@v5
+        with:
+          dotnet-version: 10.0.x
+
+      - name: Look for a new version
+        id: version
+        run: |
+          v=$(python3 .github/release.py version)
+          echo "tag=v$v" >> "$GITHUB_OUTPUT"
+          if gh release view "v$v" > /dev/null 2>&1; then
+            echo "v$v is already released. Raise <Version> in TailTailor.csproj to publish a new one."
+            echo "new=false" >> "$GITHUB_OUTPUT"
+          else
+            echo "new=true" >> "$GITHUB_OUTPUT"
+          fi
+
+      - name: Download Dalamud
+        run: |
+          curl -fsSL https://goatcorp.github.io/dalamud-distrib/latest.zip -o /tmp/dalamud.zip
+          unzip -q /tmp/dalamud.zip -d "$RUNNER_TEMP/dalamud"
+          curl -fsSL https://goatcorp.github.io/dalamud-distrib/version -o "$RUNNER_TEMP/dalamud/dalamud-version.json"
+
+      - name: Build
+        run: dotnet build TailTailor -c Release -p:DalamudLibPath="$RUNNER_TEMP/dalamud/"
+
+      - name: Package
+        if: steps.version.outputs.new == 'true'
+        run: python3 .github/release.py pack "$RUNNER_TEMP/dalamud"
+
+      - name: Publish the release
+        if: steps.version.outputs.new == 'true'
+        run: gh release create "${{ steps.version.outputs.tag }}" dist/TailTailor.zip --title "${{ steps.version.outputs.tag }}" --notes-file dist/notes.md --target "$GITHUB_SHA"
+
+      # Last, so the link never points to a file that isn't there yet.
+      - name: Update repo.json
+        if: steps.version.outputs.new == 'true'
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add repo.json
+          git diff --cached --quiet || git commit -m "Update repo.json for ${{ steps.version.outputs.tag }}"
+          git push

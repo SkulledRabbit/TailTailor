@@ -1,0 +1,11 @@
+{
+  "Author": "Tail Tailor",
+  "Name": "Tail Tailor",
+  "InternalName": "TailTailor",
+  "AssemblyVersion": "1.4.4.0",
+  "Punchline": "Cuts a neat hole for your tail into whatever you wear.",
+  "Description": "Makes a hole for your tail in tops and bottoms when you change gear, with a hem, piping, metal ring, stitches, studs or a ribbon bow around it. Fits itself to your tail, and size, position, shape and border can all be changed, also for single pieces. Needs Penumbra. Works together with Clothing Damage. Players paired with you in Lightless Sync or Sundouleia can see it too.",
+  "ApplicableVersion": "any",
+  "DalamudApiLevel": 15,
+  "Tags": ["appearance", "gear", "tail", "penumbra"]
+}
